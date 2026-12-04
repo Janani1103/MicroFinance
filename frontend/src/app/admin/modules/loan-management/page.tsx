@@ -1,0 +1,167 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { DashboardShell, BottomNavItem } from "@/components/DashboardShell";
+
+const loanBottomNav: BottomNavItem[] = [
+  { label: "Dashboard", href: "/admin", icon: "🏠" },
+  { label: "Loan Hub", href: "/admin/modules/loan-management", icon: "💳" },
+  { label: "Applications", href: "/admin/loans/applications", icon: "📝" },
+  { label: "Approvals", href: "/admin/loans/approvals", icon: "✅" },
+  { label: "Active Loans", href: "/admin/loans", icon: "📊" },
+];
+
+const loanStats = [
+  { label: "Total Applications", value: "320", icon: "📝", accent: "bg-sky-50 text-sky-700" },
+  { label: "Pending Approvals", value: "28", icon: "⏳", accent: "bg-amber-50 text-amber-700" },
+  { label: "Active Loans", value: "245", icon: "💳", accent: "bg-emerald-50 text-primary-green" },
+  { label: "Completed Loans", value: "175", icon: "✅", accent: "bg-light-green text-deep-green" },
+  { label: "Total Disbursed", value: "Rs. 8.5M", icon: "💰", accent: "bg-violet-50 text-violet-700" },
+  { label: "Outstanding Arrears", value: "Rs. 450K", icon: "⚠️", accent: "bg-rose-50 text-rose-700" },
+];
+
+const loanModules = [
+  {
+    title: "Loan Applications",
+    description: "New applications and application processing",
+    href: "/admin/loans/applications",
+    icon: "📝",
+    accent: "bg-sky-50 text-sky-700 border-sky-200",
+  },
+  {
+    title: "Loan Approvals",
+    description: "Review and approve loan requests",
+    href: "/admin/loans/approvals",
+    icon: "✅",
+    accent: "bg-amber-50 text-amber-700 border-amber-200",
+  },
+  {
+    title: "Loan Disbursement",
+    description: "Manage approved loan releases",
+    href: "/admin/loans/disbursement",
+    icon: "💸",
+    accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  {
+    title: "Active Loans",
+    description: "Manage currently running loans",
+    href: "/admin/loans",
+    icon: "💳",
+    accent: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
+  {
+    title: "Loan Types & Products",
+    description: "Configure available loan products",
+    href: "/admin/loan-products",
+    icon: "📦",
+    accent: "bg-cyan-50 text-cyan-700 border-cyan-200",
+  },
+  {
+    title: "Loan Settlement",
+    description: "Manage completed and early settlements",
+    href: "/admin/loans/settlement",
+    icon: "🏁",
+    accent: "bg-teal-50 text-teal-700 border-teal-200",
+  },
+  {
+    title: "Loan Rescheduling",
+    description: "Manage approved repayment changes",
+    href: "/admin/loans/rescheduling",
+    icon: "📅",
+    accent: "bg-violet-50 text-violet-700 border-violet-200",
+  },
+  {
+    title: "Loan Reports",
+    description: "Loan portfolio and performance reports",
+    href: "/admin/reports",
+    icon: "📑",
+    accent: "bg-rose-50 text-rose-700 border-rose-200",
+  },
+];
+
+export default function LoanManagementHubPage() {
+  return (
+    <DashboardShell
+      title="Loan Management"
+      subtitle="Applications, approvals, disbursement, active loans & settlements"
+      roleLabel="Admin"
+      homeHref="/admin"
+      bottomNavItems={loanBottomNav}
+      showBack
+      isAdmin
+      breadcrumbs={[
+        { label: "Admin Dashboard", href: "/admin" },
+        { label: "Loan Management" },
+      ]}
+    >
+      {/* Loan Statistics Cards */}
+      <section className="mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {loanStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col gap-2"
+            >
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg ${stat.accent}`}
+              >
+                {stat.icon}
+              </div>
+              <div>
+                <p className="text-[11px] text-slate-500 truncate">{stat.label}</p>
+                <p className="text-lg font-extrabold text-slate-900 leading-tight">
+                  {stat.value}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Loan Management Modules (8 Modules) */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">
+              Loan Management Modules
+            </h2>
+            <p className="text-xs text-slate-500">
+              Select a module to manage the end-to-end loan lifecycle
+            </p>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-emerald-50 text-deep-green border border-emerald-200 text-xs font-semibold">
+            8 Modules
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {loanModules.map((mod) => (
+            <Link
+              key={mod.title}
+              href={mod.href}
+              className="group bg-white border border-slate-200 hover:border-primary-green rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex items-start gap-4"
+            >
+              <div
+                className={`w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl shrink-0 ${mod.accent}`}
+              >
+                {mod.icon}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-deep-green truncate">
+                    {mod.title}
+                  </h3>
+                  <span className="text-slate-400 group-hover:text-primary-green text-sm">
+                    →
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-1">{mod.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </DashboardShell>
+  );
+}

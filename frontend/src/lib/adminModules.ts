@@ -1,0 +1,184 @@
+export interface SubModule {
+  title: string;
+  description: string;
+  href: string;
+  icon: string;
+  badge?: string;
+}
+
+export interface AdminModule {
+  slug: string;
+  title: string;
+  description: string;
+  icon: string;
+  accent: string;
+  summaryMetric: string;
+  subModules: SubModule[];
+}
+
+export const ADMIN_MODULES: AdminModule[] = [
+  {
+    slug: "customer-management",
+    title: "Customer Management",
+    description: "Customer profiles and registration",
+    icon: "👥",
+    accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    summaryMetric: "1,250 Registered Customers",
+    subModules: [
+      {
+        title: "Customer Directory",
+        description: "View, search, and manage all customer profiles",
+        href: "/admin/customers",
+        icon: "📋",
+      },
+      {
+        title: "New Customer Registration",
+        description: "Onboard a new customer with KYC details",
+        href: "/admin/customers?action=new",
+        icon: "➕",
+      },
+    ],
+  },
+  {
+    slug: "loan-management",
+    title: "Loan Management",
+    description: "Loan applications and approvals",
+    icon: "💳",
+    accent: "bg-sky-50 text-sky-700 border-sky-200",
+    summaryMetric: "850 Active Loans",
+    subModules: [
+      {
+        title: "All Loans & Applications",
+        description: "Review pending approvals, active, and closed loans",
+        href: "/admin/loans",
+        icon: "📄",
+      },
+      {
+        title: "Arrears Management",
+        description: "Track overdue installments and follow-ups",
+        href: "/admin/arrears",
+        icon: "📅",
+      },
+    ],
+  },
+  {
+    slug: "daily-collections",
+    title: "Daily Collections",
+    description: "Payments and collection monitoring",
+    icon: "💵",
+    accent: "bg-green-50 text-green-700 border-green-200",
+    summaryMetric: "Rs. 85K Today's Collection",
+    subModules: [
+      {
+        title: "Collection Monitor",
+        description: "Track daily field collections and payment receipts",
+        href: "/admin/collections",
+        icon: "💰",
+      },
+      {
+        title: "Arrears & Recovery",
+        description: "Follow up on missed or partial repayments",
+        href: "/admin/arrears",
+        icon: "⚠️",
+      },
+    ],
+  },
+  {
+    slug: "employee-management",
+    title: "Employee Management",
+    description: "Staff and customer assignments",
+    icon: "🧑‍💼",
+    accent: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    summaryMetric: "Staff & Field Officers",
+    subModules: [
+      {
+        title: "Staff Directory",
+        description: "Manage field officers, roles, and branch assignments",
+        href: "/admin/employees",
+        icon: "👥",
+      },
+    ],
+  },
+  {
+    slug: "salary-commission",
+    title: "Salary & Commission",
+    description: "Payroll and commission management",
+    icon: "🏅",
+    accent: "bg-amber-50 text-amber-700 border-amber-200",
+    summaryMetric: "Monthly Payroll & Incentives",
+    subModules: [
+      {
+        title: "Generate Payroll",
+        description: "Calculate base salaries and collection commissions",
+        href: "/admin/employees",
+        icon: "🧮",
+      },
+    ],
+  },
+  {
+    slug: "finance-management",
+    title: "Finance Management",
+    description: "Income, expenses and accounts",
+    icon: "📊",
+    accent: "bg-violet-50 text-violet-700 border-violet-200",
+    summaryMetric: "Rs. 2.5M Outstanding Balance",
+    subModules: [
+      {
+        title: "Document Charges",
+        description: "Configure and track loan processing fees",
+        href: "/admin/document-charges",
+        icon: "📄",
+      },
+      {
+        title: "Financial Reports",
+        description: "Income, expenses, and ledger summaries",
+        href: "/admin/reports",
+        icon: "📑",
+      },
+    ],
+  },
+  {
+    slug: "loan-settings",
+    title: "Loan Settings",
+    description: "Loan terms and calculation rules",
+    icon: "📋",
+    accent: "bg-cyan-50 text-cyan-700 border-cyan-200",
+    summaryMetric: "Products, Interest & Fees",
+    subModules: [
+      {
+        title: "Loan Products",
+        description: "Configure loan schemes, tenures, and limits",
+        href: "/admin/loan-products",
+        icon: "📦",
+      },
+      {
+        title: "Interest Settings",
+        description: "Set flat or reducing-balance interest rates",
+        href: "/admin/interest-settings",
+        icon: "📈",
+      },
+      {
+        title: "Document Charges",
+        description: "Manage origination and documentation fees",
+        href: "/admin/document-charges",
+        icon: "📄",
+      },
+    ],
+  },
+  {
+    slug: "system-management",
+    title: "System Management",
+    description: "Security and system configuration",
+    icon: "⚙️",
+    accent: "bg-slate-100 text-slate-700 border-slate-300",
+    summaryMetric: "Security, Roles & Config",
+    subModules: [
+      {
+        title: "System & Account Settings",
+        description: "Manage admin profile, security, and app preferences",
+        href: "/admin/reports",
+        icon: "🛡️",
+      },
+    ],
+  },
+];

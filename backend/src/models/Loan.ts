@@ -1,0 +1,80 @@
+import mongoose, { Schema, Document, Model } from "mongoose";
+
+export type LoanStatus =
+  | "pending"
+  | "approved"
+  | "rejected"
+  | "active"
+  | "overdue"
+  | "completed"
+  | "settled"
+  | "cancelled";
+
+export interface ILoan extends Document {
+  loanId: string;
+  customerId: mongoose.Types.ObjectId;
+  loanProductId: mongoose.Types.ObjectId;
+  assignedEmployeeId?: mongoose.Types.ObjectId;
+  principalAmount: number;
+  approvedAmount?: number;
+  approvedBy?: string;
+  approvedAt?: Date;
+  approvalNotes?: string;
+  durationDays: number;
+  dailyInterestRate: number;
+  arrearsInterestRate: number;
+  documentChargePercent: number;
+  dailyInstallment: number;
+  totalPayable: number;
+  remainingBalance: number;
+  documentChargePaid: boolean;
+  status: LoanStatus;
+  notes?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const LoanSchema = new Schema<ILoan>(
+  {
+    loanId: { type: String, required: true, unique: true, trim: true },
+    customerId: { type: Schema.Types.ObjectId, ref: "Customer", required: true },
+    loanProductId: {
+      type: Schema.Types.ObjectId,
+      ref: "LoanProduct",
+      required: true,
+    },
+    assignedEmployeeId: { type: Schema.Types.ObjectId, ref: "User" },
+    principalAmount: { type: Number, required: true },
+    approvedAmount: { type: Number },
+    approvedBy: { type: String },
+    approvedAt: { type: Date },
+    approvalNotes: { type: String, trim: true },
+    durationDays: { type: Number, required: true },
+    dailyInterestRate: { type: Number, required: true },
+    arrearsInterestRate: { type: Number, required: true },
+    documentChargePercent: { type: Number, required: true },
+    dailyInstallment: { type: Number, required: true },
+    totalPayable: { type: Number, required: true },
+    remainingBalance: { type: Number, required: true },
+    documentChargePaid: { type: Boolean, default: false },
+    status: {
+      type: String,
+      enum: [
+        "pending",
+        "approved",
+        "rejected",
+        "active",
+        "overdue",
+        "completed",
+        "settled",
+        "cancelled",
+      ],
+      default: "pending",
+    },
+    notes: { type: String, trim: true },
+  },
+  { timestamps: true }
+);
+
+export const Loan: Model<ILoan> =
+  mongoose.models.Loan || mongoose.model<ILoan>("Loan", LoanSchema);
